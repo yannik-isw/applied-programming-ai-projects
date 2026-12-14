@@ -1,0 +1,26 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Packed browser extensions
+*.crx
+*.zip
+
+# Operating system, editors, logs
+.DS_Store
+.vscode/
+.idea/
+.claude/
+*.log
