@@ -7,12 +7,14 @@
 # Python
 .venv/
 venv/
+env/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 
 # Node
 node_modules/
+coverage/
 
 # Packed browser extensions
 *.crx
@@ -20,6 +22,7 @@ node_modules/
 
 # Operating system, editors, logs
 .DS_Store
+Thumbs.db
 .vscode/
 .idea/
 .claude/

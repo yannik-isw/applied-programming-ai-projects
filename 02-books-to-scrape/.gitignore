@@ -1,0 +1,6 @@
+# The main rules are in the repository's .gitignore. These protect the key if this folder is copied on its own.
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
