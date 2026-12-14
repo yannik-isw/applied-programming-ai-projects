@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from getpass import getpass
 from urllib.parse import urlsplit
 
@@ -10,11 +11,15 @@ from .store import ENV_FILE, Store, StoreError
 
 
 def clean_url(text: str) -> str:
-    """Accepts the project address with or without a path and returns https://<ref>.supabase.co"""
-    host = urlsplit(text.strip()).hostname or ""
-    if not text.strip().startswith("https://") or not host.endswith(".supabase.co"):
-        raise StoreError("The project URL should look like https://abcdefgh.supabase.co")
-    return f"https://{host}"
+    """Accepts the project address, or the address of the project's dashboard page in the browser."""
+    parts = urlsplit(text.strip())
+    host = parts.hostname or ""
+    dashboard = re.match(r"/dashboard/project/([a-z0-9]+)", parts.path)
+    if parts.scheme == "https" and host == "supabase.com" and dashboard:
+        return f"https://{dashboard.group(1)}.supabase.co"
+    if parts.scheme == "https" and host.endswith(".supabase.co"):
+        return f"https://{host}"
+    raise StoreError("That is not a project address. It looks like https://abcdefgh.supabase.co")
 
 
 def check_key(text: str) -> str:
@@ -33,8 +38,21 @@ def save_settings(url: str, key: str) -> None:
         file.write(f"SUPABASE_URL={url}\nSUPABASE_SECRET_KEY={key}\n")
 
 
+def ask(question: str, read, check) -> str:
+    """Repeats a question until the answer is usable."""
+    while True:
+        try:
+            return check(read(question))
+        except StoreError as error:
+            print(f"  {error}\n  Please try again, or press Ctrl+C to stop.\n")
+
+
 def run() -> None:
-    url = clean_url(input("Project URL: "))
-    key = check_key(getpass("Secret key (stays hidden while you paste it): "))
+    print("Two values from your Supabase project are needed.\n")
+    print("1 of 2: the project URL, or the address your browser shows while the project is open.")
+    url = ask("Paste the address and press Enter: ", input, clean_url)
+    print(f"  Using {url}\n")
+    print("2 of 2: the secret key (Project Settings, API Keys, starts with sb_secret_).")
+    key = ask("Paste the key and press Enter (it stays invisible): ", getpass, check_key)
     save_settings(url, key)
-    print(f"Saved. Connection works, the table has {Store(url, key).count()} rows.")
+    print(f"\nSaved. Connection works, the table has {Store(url, key).count()} rows.")

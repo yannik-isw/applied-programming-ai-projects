@@ -94,7 +94,8 @@ class Storing(unittest.TestCase):
 class Settings(unittest.TestCase):
     def test_url_is_cleaned(self):
         self.assertEqual(clean_url(" https://abc.supabase.co/rest/v1/ "), "https://abc.supabase.co")
-        for wrong in ("abc.supabase.co", "http://abc.supabase.co", "https://example.com", ""):
+        self.assertEqual(clean_url("https://supabase.com/dashboard/project/abc/settings"), "https://abc.supabase.co")
+        for wrong in ("abc.supabase.co", "https://supabase.com/dashboard", "http://abc.supabase.co", "https://example.com", ""):
             with self.assertRaises(StoreError):
                 clean_url(wrong)
 
