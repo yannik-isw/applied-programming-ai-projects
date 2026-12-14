@@ -6,6 +6,7 @@ This file records how the project was checked before publication, what was found
 - **Prompt:** the audit prompt from the submission guidelines, unchanged.
 - **Audit 1:** 14 December 2026, read-only.
 - **Audit 2:** 14 December 2026, the same checks after the fixes.
+- **Audit 3:** 14 December 2026, after publication, without a GitHub login.
 
 ## What was checked
 
@@ -63,6 +64,21 @@ This file records how the project was checked before publication, what was found
 | Access to the table without a key | Refused (401) |
 | Two complete runs, one after the other | 1,000 rows after each run, no duplicates |
 | Automated tests (run separately, because the audit itself runs no code) | 12 of 12 pass, with Python 3.14 and Python 3.9 |
+
+## Audit 3: check after publication
+
+Done with a fresh copy of the public repository and without a GitHub login.
+
+| Check | Result |
+|---|---|
+| Repository page and the three project folders | Open (HTTP 200) |
+| Screenshots used in the READMEs | Open (HTTP 200) |
+| Branches | Only `main`, same commit as the local copy |
+| `.env`, virtual environments, caches, `.DS_Store` | Not present |
+| Secret formats in all files and commits | None |
+| Email addresses and local paths | None. Commits use the GitHub noreply address |
+| Links to files in the README | All exist |
+| Installation and automated tests in the fresh copy | Work as described, all tests pass |
 
 ## Remaining points
 
