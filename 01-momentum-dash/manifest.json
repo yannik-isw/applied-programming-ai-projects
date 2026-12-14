@@ -6,6 +6,9 @@
   "minimum_chrome_version": "120",
   "chrome_url_overrides": { "newtab": "newtab.html" },
   "permissions": ["storage", "search"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://openaccess-cdn.clevelandart.org; connect-src https://openaccess-api.clevelandart.org https://api.open-meteo.com https://geocoding-api.open-meteo.com"
+  },
   "icons": {
     "16": "icons/16.png",
     "48": "icons/48.png",

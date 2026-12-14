@@ -77,7 +77,7 @@ You need Chrome 120 or newer. Other Chromium browsers should work but were not t
 3. Press **Load unpacked** and select the folder `01-momentum-dash`.
 4. Open a new tab. If Chrome asks, choose to keep the changed page.
 
-The extension asks for two permissions. `storage` saves your data and `search` passes a search to your search engine. It cannot read the websites you visit.
+The extension asks for two permissions. `storage` saves your data and `search` passes a search to your search engine. It cannot read the websites you visit. A content security policy in the manifest limits the page to its own scripts and to the museum and weather servers.
 
 To run the tests you need [Node.js](https://nodejs.org) 22 or newer:
 
