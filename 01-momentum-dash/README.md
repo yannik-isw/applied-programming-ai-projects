@@ -59,7 +59,7 @@ Everything is stored with `chrome.storage.local`, in your browser profile on you
 
 ## User interaction
 
-1. Open a new tab and type your name.
+1. Open a new tab. The page greets you as Ricardo until you enter your own name in **Settings**.
 2. Type what matters most today and press Enter. Tick it when it is done, or press **Change**.
 3. Open **Tasks** to add, tick or remove tasks. The button shows how many are open.
 4. Press **Set a city for the weather** at the top left. Afterwards this button shows the weather, and a click opens the details.

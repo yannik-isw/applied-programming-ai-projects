@@ -28,7 +28,7 @@ This file records how the project was checked before publication, what was found
 | # | Finding | Type | Action needed? | Decision and reason |
 |---|---|---|---|---|
 | 1 | No secrets in files or commits. No service needs a key | Confirmed, fine | No | |
-| 2 | No personal data. Commits use the GitHub noreply address, and the screenshot shows the invented name Alex | Confirmed, fine | No | |
+| 2 | No personal data. Commits use the GitHub noreply address, and the screenshot shows the default name Ricardo | Confirmed, fine | No | |
 | 3 | The manifest did not limit which servers the page may contact | Confirmed | Yes | A content security policy is a small change and limits the damage if a mistake is ever made in the code |
 | 4 | `.gitignore` missed `env/`, `coverage/` and `Thumbs.db` | Confirmed, minor | Yes | Added |
 | 5 | The README linked to `AUDIT.md`, which did not exist yet | Confirmed | Yes | This file was written |

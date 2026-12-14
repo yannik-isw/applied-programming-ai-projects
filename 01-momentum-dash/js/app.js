@@ -6,7 +6,7 @@ import { QUOTES } from "./quotes.js";
 
 const $ = (id) => document.getElementById(id);
 const HOUR = 3_600_000;
-const DEFAULTS = { name: "", city: null, weather: true, search: true, tasks: true, quote: true, clock24: true };
+const DEFAULTS = { name: "Ricardo", city: null, weather: true, search: true, tasks: true, quote: true, clock24: true };
 
 let settings = DEFAULTS;
 let shownDay = core.dateKey();
@@ -182,8 +182,7 @@ $("weather").onclick = () => {
 // ---- Settings ----
 
 function applySettings() {
-  $("welcome").hidden = Boolean(settings.name);
-  $("today").hidden = !settings.name;
+  $("today").hidden = false; // hidden in the HTML until the name is known
   $("search").hidden = !settings.search;
   $("quote").hidden = !settings.quote;
   $("tasks-button").hidden = !settings.tasks;
@@ -231,7 +230,6 @@ function onSubmit(id, handler) {
   });
 }
 
-onSubmit("welcome", (name) => changeSettings({ name }));
 onSubmit("focus-form", async (text, input) => {
   await store.write("focus", { text, done: false, date: core.dateKey() });
   input.value = "";
@@ -283,7 +281,6 @@ const refresh = { settings: loadSettings, focus: showFocus, tasks: showTasks, sk
 store.onChange((key) => refresh[key]?.());
 
 await loadSettings();
-if (!settings.name) $("welcome-name").focus();
 showFocus();
 showTasks();
 showQuote();

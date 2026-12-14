@@ -58,7 +58,7 @@ button { cursor: pointer; }
 
 main { align-self: center; width: min(620px, 100%); padding: 24px 0; }
 main label { display: block; }
-#welcome label, #greeting { font: 400 clamp(26px, 3.4vw, 40px)/1.2 var(--serif); margin: 0; }
+#greeting { font: 400 clamp(26px, 3.4vw, 40px)/1.2 var(--serif); margin: 0; }
 #clock { margin: 0 0 24px; font: 400 clamp(84px, 13vw, 168px)/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.02em; }
 #clock-suffix { font-size: .22em; margin-left: .3em; letter-spacing: 0; }
 
