@@ -47,7 +47,7 @@ This file records how the project was checked before publication, what was found
 | 5 | `02-books-to-scrape/.gitignore` added |
 | 6 | Rules added to the `.gitignore` of the repository |
 | 7 | All 1,000 books collected, catalogue and screenshot added, `AUDIT.md` written |
-| 11 | Open: the key is being replaced, see remaining points |
+| 11 | A new key was created, saved with `python -m backlist setup` and tested: the connection works. The old key was then deleted in the Supabase dashboard |
 
 ## Audit 2: check after the fixes
 
@@ -82,13 +82,13 @@ Done with a fresh copy of the public repository and without a GitHub login.
 
 ## Remaining points
 
-- **Open:** the exposed Supabase key (finding 11) still has to be replaced and deleted.
 - The catalogue is a copy of the database from 14 December 2026.
 - Cover pictures are loaded from the shop, which therefore sees the visitor's IP address.
 
 ## What could not be verified
 
 - Access to the table with the public (publishable) key. `schema.sql` removes its rights, but this was not tested.
+- Whether the old Supabase key is refused. It was deleted in the dashboard but not tested again.
 - Settings in the Supabase dashboard apart from the table.
 - Whether the cover pictures may be used outside the practice shop.
 - Secrets in formats the search does not know.
