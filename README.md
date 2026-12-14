@@ -1,9 +1,36 @@
 # Applied Programming & AI Fundamentals: individual submission
 
-Three small projects, one folder each.
+This repository contains my three course projects. Each folder stands on its own and has a README and a publication audit.
 
-| # | Assignment | Project |
+| # | Assignment | Project | In short |
+|---|---|---|---|
+| 1 | Momentum Dash replica | [Vernissage](01-momentum-dash/) | Chrome extension that shows a landscape painting, your focus, tasks and the weather in every new tab |
+| 2 | Books to Scrape | [Backlist](02-books-to-scrape/) | Python program that collects 1,000 books, stores them in Supabase and shows them in a searchable catalogue |
+| 3 | TVmaze API | [Airtime](03-tvmaze/) | TV guide with search, episode tracking and a ratings chart |
+
+## Try them quickly
+
+| Project | What to do | Account or key needed |
 |---|---|---|
-| 1 | Momentum Dash replica | [`01-momentum-dash`](01-momentum-dash/) |
-| 2 | Books to Scrape | [`02-books-to-scrape`](02-books-to-scrape/) |
-| 3 | TVmaze API | [`03-tvmaze`](03-tvmaze/) |
+| Vernissage | Load the folder `01-momentum-dash` in `chrome://extensions` (developer mode, **Load unpacked**) | No |
+| Backlist | Open `02-books-to-scrape/web/index.html` to see the result. Collecting the data again needs a free Supabase project | Only for collecting |
+| Airtime | Open `03-tvmaze/index.html` | No |
+
+Download everything with the green **Code** button, or with:
+
+```bash
+git clone https://github.com/yannik-isw/applied-programming-ai-projects.git
+```
+
+## Audits
+
+Every project was audited with the prompt from the submission guidelines, corrected and audited again. The records are in
+[01-momentum-dash/AUDIT.md](01-momentum-dash/AUDIT.md), [02-books-to-scrape/AUDIT.md](02-books-to-scrape/AUDIT.md) and [03-tvmaze/AUDIT.md](03-tvmaze/AUDIT.md).
+
+## Assistance
+
+The projects were built with Claude Code, an AI coding assistant. A fellow student's finished projects served as a reference for the scope. Each README says in detail what was used.
+
+## License
+
+The code is under the [MIT licence](LICENSE). Paintings, book data and TV data belong to their sources, which are named in each README.
