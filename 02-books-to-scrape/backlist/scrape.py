@@ -26,10 +26,18 @@ def polite_session() -> requests.Session:
     return session
 
 
+def shop_url(page: str, link: str) -> str:
+    """Makes a relative link complete. Only addresses inside the shop are accepted, because they become links."""
+    url = urljoin(page, link)
+    if not url.startswith(START):
+        raise ValueError("link leads away from the shop")
+    return url
+
+
 def read_book(card: Tag, page: str) -> dict:
     """One <article class="product_pod"> becomes one row for the database."""
     link = card.select_one("h3 a")
-    page_url = urljoin(page, link["href"])
+    page_url = shop_url(page, link["href"])
     price = re.search(r"\d+\.\d{2}", card.select_one(".price_color").text)
     # The rating only exists as a CSS class, for example class="star-rating Three".
     word = next(name for name in card.select_one(".star-rating")["class"] if name in STARS)
@@ -40,7 +48,7 @@ def read_book(card: Tag, page: str) -> dict:
         "stars": STARS[word],
         "in_stock": "in stock" in card.select_one(".availability").text.lower(),
         "page_url": page_url,
-        "cover_url": urljoin(page, card.select_one("img")["src"]),
+        "cover_url": shop_url(page, card.select_one("img")["src"]),
     }
 
 
@@ -52,10 +60,10 @@ def read_page(html: bytes, page: str) -> tuple[list[dict], str | None]:
     for position, card in enumerate(soup.select("article.product_pod"), start=1):
         try:
             books.append(read_book(card, page))
-        except (AttributeError, KeyError, StopIteration, TypeError) as error:
+        except (AttributeError, KeyError, StopIteration, TypeError, ValueError) as error:
             raise ValueError(f"Book {position} on {page} does not look as expected") from error
     following = soup.select_one("li.next a")
-    return books, urljoin(page, following["href"]) if following else None
+    return books, shop_url(page, following["href"]) if following else None
 
 
 def crawl(start: str = START, pause: float = PAUSE) -> Iterator[list[dict]]:

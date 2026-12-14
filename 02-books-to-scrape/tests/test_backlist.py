@@ -56,6 +56,13 @@ class Scraping(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Book 1 on"):
             read_page(b'<article class="product_pod"><h3><a href="x/y">?</a></h3></article>', START)
 
+    def test_links_must_stay_in_the_shop(self):
+        html = (PAGES / "first.html").read_text(encoding="utf-8")
+        for bad in ("javascript:alert(1)", "https://example.com/a/b"):
+            changed = html.replace("catalogue/a-light-in-the-attic_1000/index.html", bad)
+            with self.assertRaisesRegex(ValueError, "Book 1 on"):
+                read_page(changed.encode(), START)
+
 
 class Storing(unittest.TestCase):
     def test_count_reads_the_total(self):
