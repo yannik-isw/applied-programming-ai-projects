@@ -106,6 +106,4 @@ npm test
 
 **AI tools.** [Claude Code](https://claude.com/claude-code) wrote the code, the tests, the icon and this documentation from my instructions. It also ran the tests and the [audit](AUDIT.md).
 
-**Class work.** I first worked on this topic in class together with a fellow student. For the individual submission I made this new version with its own code, design, painting source, quotes and texts.
-
 **External content.** Paintings and their data: The Cleveland Museum of Art, CC0. Weather: [Open-Meteo](https://open-meteo.com), CC BY 4.0. No libraries are used.

@@ -29,7 +29,7 @@ Every project was audited with the prompt from the submission guidelines, correc
 
 ## Assistance
 
-The projects were built with Claude Code, an AI coding assistant. I first worked on the three topics in class together with a fellow student and then made these new versions for the individual submission. Each README says in detail what was used.
+The projects were built with Claude Code, an AI coding assistant. Each README says in detail what was used.
 
 ## License
 

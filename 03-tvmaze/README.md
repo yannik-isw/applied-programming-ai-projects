@@ -96,6 +96,4 @@ npm test
 
 **AI tools.** [Claude Code](https://claude.com/claude-code) wrote the code, the tests and this documentation from my instructions. It also ran the tests and the [audit](AUDIT.md).
 
-**Class work.** I first worked on this topic in class together with a fellow student and built a simpler episode browser there. For the individual submission I made this new version with its own code, design and chart.
-
 **External content.** Data and pictures come from [TVmaze](https://www.tvmaze.com), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Posters belong to their owners. No libraries are used.

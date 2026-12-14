@@ -142,6 +142,4 @@ python -m unittest
 
 **AI tools.** [Claude Code](https://claude.com/claude-code) wrote the code, the tests and this documentation from my instructions. It also ran the tests and the [audit](AUDIT.md).
 
-**Class work.** I first worked on this topic in class together with a fellow student, where I contributed the page-by-page collection. For the individual submission I made this new version with its own code, database table and catalogue page.
-
 **External content.** Data and covers come from [books.toscrape.com](https://books.toscrape.com). Libraries: [Requests](https://requests.readthedocs.io), [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/) and [python-dotenv](https://pypi.org/project/python-dotenv/).
