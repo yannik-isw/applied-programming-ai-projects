@@ -15,7 +15,7 @@ This file records how the project was checked before publication, what was found
 | Secrets | Search for key formats (Supabase, GitHub, AWS, JWT, private keys, database addresses) in all files and in every commit. Only file names were printed |
 | Suspicious words | Files containing words such as password, secret or token, each match reviewed |
 | Personal data | Email addresses, local paths and names in files, author data of all commits, metadata of all images |
-| Exclusions | `git check-ignore` with 18 typical local files, such as `.env`, `.venv`, `node_modules`, `.DS_Store`, logs and packed extensions |
+| Exclusions | `git check-ignore` with 19 typical local files, such as `.env`, `.venv`, `node_modules`, `.DS_Store`, logs and packed extensions |
 | Code | Places where outside data becomes a link, a picture or HTML, and all servers that are contacted |
 | Setup | Dependencies, example configuration, instructions |
 | README | Required sections, and whether every linked file exists |
@@ -52,7 +52,7 @@ This file records how the project was checked before publication, what was found
 | Secret formats in files and commits | None |
 | Emails, local paths, names | None |
 | Commit addresses | Only the GitHub noreply address |
-| 18 typical local files | All ignored |
+| 19 typical local files | All ignored |
 | Servers in the code | The museum, Open-Meteo and DuckDuckGo. DuckDuckGo is only used for searches when the page is opened outside Chrome's extension system. The other addresses appear in tests |
 | Image metadata | No EXIF data |
 | README | All seven sections present |
