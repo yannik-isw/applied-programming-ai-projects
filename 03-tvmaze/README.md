@@ -79,11 +79,9 @@ npm test
 
 ## Learning
 
-**What the project taught.** It pays to read how an API wants to be asked. A show page needs four kinds of data, and TVmaze can embed them all in one answer. That makes the page faster and keeps it far from the request limit. The second lesson is that an answer can arrive too late. If someone opens a slow page and moves on, the old answer must not replace the new page. Each view therefore gets a number, and an answer is ignored when its number is no longer the newest.
+**What I learned.** Working with an API was new to me. I learned that an API is a fixed way for programs to ask another service for data. The app opens an address such as `/search/shows?q=dark`, and TVmaze answers with structured data (JSON) that the app turns into a page. I also learned that APIs have different rules. Supabase needs a secret key because it protects my own database, while TVmaze is public and needs none. It does limit how many requests are allowed in a short time.
 
-**A challenge.** Ratings on TVmaze lie close together. On a scale from 0 to 10 almost all episodes of *Game of Thrones* would form one flat band. The chart therefore starts and ends at the whole numbers around the lowest and the highest rating, and labels the axis clearly. The drop from an average of 7.77 in season 7 to 6.47 in season 8 is now easy to see.
-
-**A second challenge.** The page should open with a double-click, but browsers refuse JavaScript modules from local files. The scripts are therefore loaded one after the other in the classic way, and `logic.js` exports its functions only when Node runs the tests. The test at phone size also found a mistake: long programme names pushed the list past the right edge, because a grid column does not shrink below its content unless it is told to.
+**A challenge.** The episode ratings of a show are often very close together, so a chart from 0 to 10 would hardly show a difference. The chart therefore only covers the range between the lowest and highest rating. This makes it easy to see how the ratings of *Game of Thrones* drop in the last season.
 
 ## Limitations and assistance
 

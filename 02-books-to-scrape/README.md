@@ -125,11 +125,9 @@ python -m unittest
 
 ## Learning
 
-**What the project taught.** Information on a web page is often not where you see it. The rating is a word in a CSS class and the full title is in an attribute, so reading the HTML comes before writing code. The second lesson is that a good primary key makes a program safe to repeat. Because the database knows a book by its `slug`, the same run can be started again without any extra checks.
+**What I learned.** I had never used Supabase before. I learned how to create a project, how to create a table with SQL and how a Python program connects to it with a project URL and a secret key. I also understood why the data goes into a database: every book has a unique ID, so running the program twice updates the 1,000 books and creates no duplicates.
 
-**A challenge.** The shop does not tell which character set it uses in its response header. The `requests` library then guesses, and `£` becomes `Â£`. The page does name its character set inside the HTML. The program therefore passes the raw bytes to Beautiful Soup, which reads that information itself.
-
-**A second challenge.** The catalogue should open with a double-click, but browsers do not let a local page load a JSON file. `page.py` therefore writes the data as a small script that the page can include.
+**A challenge.** The setup was harder for me than expected. I first pasted a terminal command into the SQL editor of Supabase, which taught me the difference between the two: SQL changes the database, the terminal runs programs on my computer. Later I pasted my secret key into the terminal where it was visible. I learned that such a key works like a password and has to be replaced once it has been exposed. I created a new key, saved it in the local `.env` file and deleted the old one.
 
 ## Limitations and assistance
 

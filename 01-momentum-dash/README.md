@@ -88,11 +88,9 @@ npm test
 
 ## Learning
 
-**What the project taught.** An extension is an ordinary web page plus a manifest. The manifest decides what the page may do, so leaving out a permission is the simplest protection. The second lesson is about time. "Once per day" sounds trivial, but a day starts at local midnight, has 23 or 25 hours when the clocks change, and a tab can stay open across it. `dayIndex()` therefore counts calendar days, and the tests cover midnight and both clock changes.
+**What I learned.** Building a browser extension was completely new to me. I learned that an extension is basically a small website plus a file called `manifest.json`. This file tells Chrome the name of the extension, which page replaces the new tab and which permissions it needs. Vernissage only asks for two: `storage` to save my data and `search` to use the search field. I also learned how an extension is set up without the Chrome Web Store, by switching on developer mode and loading the project folder.
 
-**A challenge.** The first plan was to use paintings from the Art Institute of Chicago. Its API answered, but its image server refused the requests with error 403. Working around that block would have been wrong, so a second museum was tried. The Cleveland Museum of Art offers the same kind of data under CC0 and delivers the images. Testing both the data and the images before writing code saved a rewrite.
-
-**A second challenge.** `chrome.storage` does not exist when the page is opened as a normal website during development. `store.js` hides this difference and uses `localStorage` in that case. The final tests ran in a real Chromium with the extension installed, because only there can syncing between tabs and the search permission be checked.
+**A challenge.** The paintings were first meant to come from the Art Institute of Chicago, but its server refused to deliver the images. The solution was to switch to the Cleveland Museum of Art, which offers free images through its API. This showed me that an extension depends on outside services, and that they should be tested before building on them.
 
 ## Limitations and assistance
 
