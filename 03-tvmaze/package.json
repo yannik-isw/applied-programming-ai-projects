@@ -1,0 +1,5 @@
+{
+  "name": "airtime",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
