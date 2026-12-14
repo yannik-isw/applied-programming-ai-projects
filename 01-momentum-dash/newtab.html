@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab</title>
+  <link rel="icon" href="icons/48.png">
+  <link rel="stylesheet" href="newtab.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div id="painting" aria-hidden="true"></div>
+
+  <header>
+    <button id="weather" class="ghost" type="button" hidden></button>
+    <nav>
+      <button id="tasks-button" class="ghost" type="button" popovertarget="tasks">Tasks <span id="tasks-open"></span></button>
+      <button class="ghost" type="button" popovertarget="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <form id="welcome" hidden>
+      <label for="welcome-name">Welcome. What should I call you?</label>
+      <input id="welcome-name" class="line" maxlength="40" autocomplete="off" required>
+    </form>
+
+    <div id="today" hidden>
+      <h1 id="greeting"></h1>
+      <p id="clock"><span id="clock-time"></span><small id="clock-suffix"></small></p>
+
+      <form id="focus-form">
+        <label for="focus-input">What matters most today?</label>
+        <input id="focus-input" class="line" maxlength="90" autocomplete="off" required>
+      </form>
+      <div id="focus" hidden>
+        <label><input id="focus-done" type="checkbox"> <span id="focus-text"></span></label>
+        <button id="focus-change" class="text" type="button">Change</button>
+      </div>
+
+      <form id="search" role="search">
+        <input id="search-input" type="search" placeholder="Search the web" aria-label="Search the web" autocomplete="off">
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <figure id="quote">
+      <blockquote id="quote-text"></blockquote>
+      <figcaption id="quote-source"></figcaption>
+    </figure>
+    <aside id="label" aria-label="About the painting" hidden>
+      <p id="label-artist"></p>
+      <p><a id="label-title" target="_blank" rel="noopener noreferrer"></a><span id="label-date"></span></p>
+      <p class="fine">The Cleveland Museum of Art</p>
+    </aside>
+  </footer>
+
+  <section id="forecast" class="sheet" popover aria-label="Weather today"></section>
+
+  <section id="tasks" class="sheet" popover aria-labelledby="tasks-heading">
+    <h2 id="tasks-heading">Tasks</h2>
+    <form id="task-form">
+      <input id="task-input" autofocus maxlength="120" placeholder="Add a task and press Enter" aria-label="New task" autocomplete="off" required>
+    </form>
+    <ul id="task-list"></ul>
+    <p id="tasks-empty" class="fine">No tasks yet.</p>
+    <button id="tasks-clear" class="text" type="button">Remove finished</button>
+  </section>
+
+  <section id="settings" class="sheet" popover aria-labelledby="settings-heading">
+    <h2 id="settings-heading">Settings</h2>
+    <label class="row">Name <input id="set-name" maxlength="40" autocomplete="off"></label>
+    <form id="city-form">
+      <label class="row">City <input id="set-city" maxlength="60" placeholder="e.g. Lisbon" autocomplete="off"></label>
+      <p id="city-status" class="fine" role="status">Press Enter to look the city up.</p>
+    </form>
+    <fieldset>
+      <legend>Show</legend>
+      <label><input type="checkbox" data-setting="weather"> Weather</label>
+      <label><input type="checkbox" data-setting="search"> Search</label>
+      <label><input type="checkbox" data-setting="tasks"> Tasks</label>
+      <label><input type="checkbox" data-setting="quote"> Quote</label>
+      <label><input type="checkbox" data-setting="clock24"> 24-hour clock</label>
+    </fieldset>
+    <button id="next-painting" type="button">Show another painting</button>
+    <button id="reset" class="text danger" type="button">Delete all my data</button>
+  </section>
+</body>
+</html>

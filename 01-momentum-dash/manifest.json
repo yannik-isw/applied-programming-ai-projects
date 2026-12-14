@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Vernissage",
+  "version": "1.0.0",
+  "description": "A new tab with a landscape painting every day, plus clock, daily focus, tasks, weather and a quote.",
+  "minimum_chrome_version": "120",
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "permissions": ["storage", "search"],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
