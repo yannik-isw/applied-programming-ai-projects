@@ -36,7 +36,7 @@ books.toscrape.com is a practice shop made for learning web scraping. Prices and
 | Availability | In the text of `.availability` |
 | Product page and cover | In relative links, which are turned into full addresses |
 
-The program waits 0.2 seconds between pages, says in its User-Agent that it is an educational scraper and repeats a request up to three times if the server has a problem. The shop has no `robots.txt`. If a book does not look as expected, the program stops and names the page, so wrong data is never saved. One run takes about 20 seconds.
+The program waits 0.2 seconds between pages, says in its User-Agent that it is an educational scraper and repeats a request up to three times if the server has a problem. The shop has no `robots.txt`. If a book does not look as expected, the program stops and names the page, so wrong data is never saved. One run takes about 25 seconds.
 
 ## Data persistence
 
