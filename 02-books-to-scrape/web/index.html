@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backlist</title>
+  <link rel="stylesheet" href="catalogue.css">
+</head>
+<body>
+  <header>
+    <h1>Backlist</h1>
+    <p id="summary" role="status"></p>
+    <button id="theme" type="button">Dark</button>
+  </header>
+
+  <div id="layout">
+    <form id="filters" aria-label="Search and filter">
+      <label>Title
+        <input id="search" type="search" placeholder="Search titles" autocomplete="off">
+      </label>
+
+      <fieldset>
+        <legend>Stars</legend>
+        <div id="stars"></div>
+      </fieldset>
+
+      <div>
+        <label for="price">Price up to <output id="price-value"></output></label>
+        <div id="histogram" aria-hidden="true"></div>
+        <input id="price" type="range" step="1">
+      </div>
+
+      <label>Sort by
+        <select id="sort">
+          <option value="title">Title</option>
+          <option value="cheap">Price, lowest first</option>
+          <option value="expensive">Price, highest first</option>
+          <option value="best">Stars, highest first</option>
+        </select>
+      </label>
+
+      <button id="clear" type="reset">Clear filters</button>
+    </form>
+
+    <main>
+      <ol id="books"></ol>
+      <p id="nothing" hidden>No book matches. Try fewer filters.</p>
+    </main>
+  </div>
+
+  <footer>
+    Data from <a href="https://books.toscrape.com">books.toscrape.com</a>, a practice shop with invented prices and ratings.
+    <span id="updated"></span>
+  </footer>
+
+  <script src="books.js"></script>
+  <script src="catalogue.js"></script>
+</body>
+</html>
