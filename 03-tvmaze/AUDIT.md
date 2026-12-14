@@ -75,7 +75,7 @@ Done with a fresh copy of the public repository and without a GitHub login.
 ## Remaining points
 
 - The list of shows exists in one browser only.
-- There is no automated test for the page in the repository. It was tested with a separate script and by hand.
+- There is no automated test for the page in the repository. It was tested with a separate script and in the browser.
 
 ## What could not be verified
 

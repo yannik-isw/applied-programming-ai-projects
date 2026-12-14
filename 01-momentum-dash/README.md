@@ -101,7 +101,7 @@ npm test
 - Without a connection there is a plain background in place of the painting.
 - Data stays in one browser. There is no sync with other devices and no export.
 - The page is in English, and temperatures are in °C.
-- The automated tests cover `core.js`. The page itself was tested with a script in Chromium and by hand.
+- The automated tests cover `core.js`. Claude Code tested the page itself in Chromium, as a web page and as an installed extension.
 - Momentum features such as the focus timer and links are not included.
 
 **AI tools.** [Claude Code](https://claude.com/claude-code) wrote the code, the tests, the icon and this documentation from my instructions. It also ran the tests and the [audit](AUDIT.md).
