@@ -84,7 +84,7 @@ class Storing(unittest.TestCase):
         self.assertEqual([call.kwargs["params"]["offset"] for call in session.request.call_args_list], [0, 2, 3])
 
     def test_errors_never_show_the_key(self):
-        for status in (401, 404, 500):
+        for status in (401, 403, 404, 500):
             store, _ = store_with(answer(status))
             with self.assertRaises(StoreError) as caught:
                 store.count()

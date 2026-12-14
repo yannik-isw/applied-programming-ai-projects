@@ -38,8 +38,10 @@ class Store:
             response = self.session.request(method, self.endpoint, timeout=30, **options)
         except requests.RequestException as error:
             raise StoreError(f"Supabase can't be reached ({type(error).__name__}). Check SUPABASE_URL.") from None
-        if response.status_code in (401, 403):
-            raise StoreError("Supabase refused access. Use the secret key and run schema.sql once.")
+        if response.status_code == 401:
+            raise StoreError("Supabase does not accept this key. Copy the secret key again and repeat the setup.")
+        if response.status_code == 403:
+            raise StoreError("The key has no rights to the table. Run schema.sql in the SQL Editor.")
         if response.status_code == 404:
             raise StoreError("The table 'books' does not exist yet. Run schema.sql in the SQL Editor.")
         if not response.ok:
